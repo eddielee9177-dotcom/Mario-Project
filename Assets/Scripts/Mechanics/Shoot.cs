@@ -9,7 +9,6 @@ public class Shoot : MonoBehaviour
     [SerializeField] private Transform spawnPointRight;
     [SerializeField] private Projectile projectilePrefab;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -29,14 +28,13 @@ public class Shoot : MonoBehaviour
 
         Projectile curProjectile;
 
-        if (!sr.flipX)
+        if (sr.flipX)
         {
             curProjectile = Instantiate(projectilePrefab, spawnPointRight.position, Quaternion.identity);
             curProjectile.SetVelocity(initShotVelocity);
         }
         else
         {
-            //facing left, so flip the x direction of the shot
             curProjectile = Instantiate(projectilePrefab, spawnPointLeft.position, Quaternion.identity);
             curProjectile.SetVelocity(new Vector2(-initShotVelocity.x, initShotVelocity.y));
         }
