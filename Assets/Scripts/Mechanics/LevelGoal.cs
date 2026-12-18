@@ -1,18 +1,13 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(BoxCollider2D))]
 public class LevelGoal : MonoBehaviour
 {
-    #region Tunable Parameters
-    public string nextScene = "TitleScreen";
-    #endregion
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            SceneManager.LoadScene(nextScene);
+            GameManager.Instance.LevelComplete();
         }
     }
 }

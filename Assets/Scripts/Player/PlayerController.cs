@@ -43,23 +43,10 @@ public class PlayerController : MonoBehaviour
     private Shoot shoot;
     #endregion
 
-    #region Lives and Score
-    public static int carriedLives = -1;
-    public static int carriedScore = 0;
-
-    private int _lives = 3;
-    public int lives
-    {
-        get { return _lives; }
-        set { _lives = Mathf.Max(0, value); }
-    }
-
-    private int _score = 0;
-    public int score
-    {
-        get { return _score; }
-        set { _score = Mathf.Max(0, value); }
-    }
+    #region Sounds
+    public AudioSource shootSound;
+    public AudioSource landSound;
+    public AudioSource hitSound;
     #endregion
 
     void Start()
@@ -77,21 +64,21 @@ public class PlayerController : MonoBehaviour
         {
             transform.position = Checkpoint.respawnPos;
         }
-
-        if (carriedLives > 0)
-        {
-            _lives = carriedLives;
-        }
-        _score = carriedScore;
     }
 
     void Update()
     {
         if (rb.linearVelocityY <= 0f)
         {
+            bool wasGrounded = isGrounded;
             Collider2D groundHit = Physics2D.OverlapCircle(CalculateGroundCheckPos(), groundCheckRadius, groundLayer);
             isGrounded = groundHit != null;
             onIce = isGrounded && groundHit.GetComponent<AppearingBlock>() == null && groundHit.GetComponent<FlyingPlatform>() == null;
+
+            if (isGrounded && !wasGrounded)
+            {
+                landSound.Play();
+            }
         }
 
         float moveX = Input.GetAxisRaw("Horizontal");
@@ -144,6 +131,7 @@ public class PlayerController : MonoBehaviour
             if (shoot != null)
             {
                 shoot.Fire();
+                shootSound.Play();
             }
         }
     }
@@ -153,6 +141,7 @@ public class PlayerController : MonoBehaviour
         if (hitTimer > 0f) return;
 
         health--;
+        hitSound.Play();
         hitTimer = invincibleTime;
 
         float knockbackDir = (transform.position.x < enemyX) ? -1f : 1f;
@@ -171,25 +160,7 @@ public class PlayerController : MonoBehaviour
 
     public void LoseLife()
     {
-        lives--;
-
-        if (lives <= 0)
-        {
-            GameOver();
-            return;
-        }
-
-        carriedLives = lives;
-        carriedScore = score;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    void GameOver()
-    {
-        carriedLives = -1;
-        carriedScore = 0;
-        Checkpoint.reached = false;
-        SceneManager.LoadScene("TitleScreen");
+        GameManager.Instance.lives--;
     }
 
     void SpriteFlip(float moveX) => sr.flipX = (moveX > 0f);

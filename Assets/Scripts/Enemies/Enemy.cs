@@ -31,11 +31,8 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Die()
     {
-        PlayerController player = FindAnyObjectByType<PlayerController>();
-        if (player != null)
-        {
-            player.score += scoreValue;
-        }
+        GameManager.Instance.score += scoreValue;
+        GameManager.Instance.enemyDeathSound.Play();
 
         Destroy(gameObject);
     }

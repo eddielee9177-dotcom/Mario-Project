@@ -21,7 +21,7 @@ public class HUD : MonoBehaviour
         if (player == null) return;
 
         healthBar.localScale = new Vector3(1f, (float)player.health / player.maxHealth, 1f);
-        scoreText.text = player.score.ToString("D7");
-        livesText.text = "x" + player.lives;
+        scoreText.text = GameManager.Instance.score.ToString("D7");
+        livesText.text = "x" + GameManager.Instance.lives;
     }
 }

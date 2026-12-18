@@ -6,9 +6,6 @@ public class Coin : Pickup
 
     public override void OnPlayerPickup(PlayerController player)
     {
-        if (player != null)
-        {
-            player.score += scoreValue;
-        }
+        GameManager.Instance.score += scoreValue;
     }
 }

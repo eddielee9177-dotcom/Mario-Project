@@ -9,6 +9,7 @@ public abstract class Pickup : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             OnPlayerPickup(collision.GetComponent<PlayerController>());
+            GameManager.Instance.pickupSound.Play();
             Destroy(gameObject);
         }
     }
